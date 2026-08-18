@@ -29,7 +29,7 @@ function badRequest(res, status, msg) {
   );
 }
 
-// =============== Add user =================
+//adding a user
 router.post("/", (req, res) => {
   let userId = 0;
   let userData = req.body;
@@ -54,9 +54,8 @@ router.post("/", (req, res) => {
     );
   }
 });
-// ==========================================
 
-// =============== Update user ==============
+// updateuser
 router.patch("/:id", (req, res) => {
   let userData = req.body;
   const userId = Number(req.params.id);
@@ -86,9 +85,9 @@ router.patch("/:id", (req, res) => {
   }
 });
 
-// ==========================================
 
-// =============== Delete user ==============
+
+//delete user
 router.delete("{/:id}", (req, res) => {
   const userId = req.params.id ? Number(req.params.id) : req.body.id;
 
@@ -110,9 +109,9 @@ router.delete("{/:id}", (req, res) => {
 
   console.log(userId);
 });
-// ==========================================
 
-// =============== Get By Name ===============
+
+// get by name
 router.get("/getByName", (req, res) => {
   let userName = req.params.name;
   let userIndex = usersData.findIndex((user) => {
@@ -125,15 +124,15 @@ router.get("/getByName", (req, res) => {
     badRequest(res, 404, "User name not found");
   }
 });
-// ===========================================
 
-// =============== Get All Users =============
+
+//get users
 router.get("/", (req, res) => {
   res.status(200).send(JSON.stringify(usersData));
 });
-// ==========================================
 
-// =============== Get by Min Age ===========
+
+// mini age
 router.get("/filter", (req, res) => {
   const minAge = Number(req.query.minAge);
   const filteredUsers = usersData.filter((user) => {
@@ -141,9 +140,8 @@ router.get("/filter", (req, res) => {
   });
   res.status(200).json(filteredUsers);
 });
-// ==========================================
 
-// =============== Ge by Id =================
+//get by idd
 router.get("/:id", (req, res) => {
   let userId = Number(req.params.id);
   let userIndex = usersData.findIndex((user) => {
